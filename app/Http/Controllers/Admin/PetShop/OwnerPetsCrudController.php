@@ -48,7 +48,8 @@ class OwnerPetsCrudController extends PetCrudController
         // remove the relationship field
         CRUD::removeField('owners');
         // add an hidden field so that our stripRequest allow that key to go through.
-        CRUD::field('owners')->type('hidden');
+        // the role subfield is needed because only declared pivot attributes are saved.
+        CRUD::field('owners')->type('hidden')->subfields([['name' => 'role']]);
     }
 
     protected function setupUpdateOperation()
@@ -57,7 +58,8 @@ class OwnerPetsCrudController extends PetCrudController
         // remove the relationship field
         CRUD::removeField('owners');
         // add an hidden field so that our stripRequest allow that key to go through.
-        CRUD::field('owners')->type('hidden');
+        // the role subfield is needed because only declared pivot attributes are saved.
+        CRUD::field('owners')->type('hidden')->subfields([['name' => 'role']]);
     }
 
     public function store()
