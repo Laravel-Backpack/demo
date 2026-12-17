@@ -23,7 +23,9 @@ docker compose build
 # Same format as php artisan key:generate, which can't run before vendor/ exists.
 if ! grep -qE '^APP_KEY=.+' .env; then
     key=$(docker compose run --rm --no-deps --entrypoint "" php php -r 'echo "base64:".base64_encode(random_bytes(32));')
-    sed -i "s#^APP_KEY=.*#APP_KEY=${key}#" .env
+    # A backup suffix is the only form of -i that both GNU and macOS sed accept.
+    sed -i.bak "s#^APP_KEY=.*#APP_KEY=${key}#" .env
+    rm -f .env.bak
     echo "Generated APP_KEY."
 fi
 
