@@ -36,6 +36,16 @@ class OwnerPetsCrudControllerTest extends \Tests\Feature\Backpack\DefaultTestBas
     }
 
     /**
+     * Test that a pet created from the owner's page belongs to that owner.
+     */
+    public function test_created_pet_is_attached_to_the_owner_with_role(): void
+    {
+        $this->post($this->testHelper->getCrudUrl(), $this->createInput)->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('owner_pet', ['owner_id' => 1, 'role' => 'Owner']);
+    }
+
+    /**
      * Test logic for update operation.
      */
     public function test_update_page_loads_successfully(): void
